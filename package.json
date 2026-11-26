@@ -1,0 +1,1 @@
+{"description":"A one-star review of Monday, written as though Monday were a restaurant.","license":"MIT","main":"main.ts","name":"one-star-for-monday","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
