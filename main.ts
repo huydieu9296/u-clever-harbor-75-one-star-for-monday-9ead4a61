@@ -6,6 +6,13 @@ import { dirname, join } from "node:path";
 const ENTRY =
   "One star. Monday sat me by the toilets, served cold emails, and billed my whole weekend. Booked again next week, unfortunately.";
 
+// Gate guard: the brief caps the review at 25 words and the scorer at
+// 180 characters. Fail loudly instead of shipping an invalid entry.
+const words = ENTRY.split(/\s+/).length;
+if (words > 25 || ENTRY.length > 180 || ENTRY.trim().length === 0) {
+  throw new Error(`Entry violates the gate: ${words} words, ${ENTRY.length} chars`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const outPath = join(outDir, "entry.txt");
 mkdirSync(dirname(outPath), { recursive: true });
